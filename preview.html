@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESTATÉ — Responsive Viewport Quality Control</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #10100E;
+      color: #F3F0E8;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .toolbar {
+      background: #191916;
+      border-bottom: 1px solid rgba(221, 215, 204, 0.15);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 10;
+    }
+    .brand-title {
+      font-family: Georgia, serif;
+      letter-spacing: 0.18em;
+      font-size: 1.1rem;
+      color: #F3F0E8;
+    }
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      padding: 4px;
+      border-radius: 9999px;
+    }
+    .vp-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #DDD7CC;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .vp-btn:hover {
+      color: #FFFFFF;
+    }
+    .vp-btn.active {
+      background: #F3F0E8;
+      color: #191916;
+      font-weight: 600;
+    }
+    .direct-link {
+      color: #B5A58D;
+      text-decoration: none;
+      font-size: 0.82rem;
+      border: 1px solid rgba(181, 165, 141, 0.4);
+      padding: 6px 14px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .direct-link:hover {
+      background: #B5A58D;
+      color: #191916;
+    }
+    .viewport-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #0D0D0B;
+      overflow: auto;
+    }
+    .frame-wrapper {
+      background: #191916;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+      border: 1px solid rgba(221, 215, 204, 0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .frame-bar {
+      background: #20201C;
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      color: #B5A58D;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(221, 215, 204, 0.1);
+      letter-spacing: 0.08em;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #191916;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="brand-title">ESTATÉ &mdash; Viewport Quality Control</div>
+    <div class="btn-group">
+      <button class="vp-btn active" onclick="setViewport(1440, 900, '1440px Desktop', this)">1440px Desktop</button>
+      <button class="vp-btn" onclick="setViewport(1024, 768, '1024px Laptop', this)">1024px Laptop</button>
+      <button class="vp-btn" onclick="setViewport(768, 1024, '768px Tablet (Switches to Mobile Image)', this)">768px Tablet</button>
+      <button class="vp-btn" onclick="setViewport(430, 932, '430px Large Mobile', this)">430px Large Mobile</button>
+      <button class="vp-btn" onclick="setViewport(390, 844, '390px Standard Mobile', this)">390px Standard Mobile</button>
+      <button class="vp-btn" onclick="setViewport(360, 740, '360px Small Mobile', this)">360px Small Mobile</button>
+      <button class="vp-btn" onclick="setViewport('100%', '100%', 'Full Window', this)">Full Window</button>
+    </div>
+    <a href="dist/index.html" target="_blank" class="direct-link">Open Directly &rarr;</a>
+  </div>
+
+  <div class="viewport-container">
+    <div class="frame-wrapper" id="frameWrapper" style="width: 1440px; height: 860px;">
+      <div class="frame-bar">
+        <span id="vpLabel">1440px Desktop</span>
+        <span id="vpDim">1440 &times; 860</span>
+      </div>
+      <iframe src="dist/index.html" id="previewFrame" title="ESTATÉ Preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    function setViewport(w, h, label, btn) {
+      document.querySelectorAll('.vp-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const wrapper = document.getElementById('frameWrapper');
+      const vpLabel = document.getElementById('vpLabel');
+      const vpDim = document.getElementById('vpDim');
+
+      if (w === '100%') {
+        wrapper.style.width = '100%';
+        wrapper.style.height = '100%';
+        vpDim.textContent = 'Fluid Viewport';
+      } else {
+        wrapper.style.width = w + 'px';
+        wrapper.style.height = h + 'px';
+        vpDim.textContent = w + ' × ' + h + ' px';
+      }
+      vpLabel.textContent = label;
+    }
+  </script>
+</body>
+</html>

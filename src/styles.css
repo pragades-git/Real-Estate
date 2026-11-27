@@ -1,0 +1,3088 @@
+/* ==========================================================================
+   ESTATÉ — Luxury Real Estate Design System & Hero Implementation
+   Colors:
+     --ivory: #F3F0E8
+     --espresso: #191916
+     --bronze: #B5A58D
+     --stone: #DDD7CC
+     --white: #FFFFFF
+   ========================================================================== */
+
+:root {
+  /* Brand Color Palette */
+  --color-ivory: #F3F0E8;
+  --color-espresso: #191916;
+  --color-bronze: #B5A58D;
+  --color-stone: #DDD7CC;
+  --color-white: #FFFFFF;
+  
+  /* Semantic Tokens */
+  --bg-primary: var(--color-espresso);
+  --text-primary: var(--color-ivory);
+  --text-muted: var(--color-stone);
+  --text-accent: var(--color-bronze);
+  --star-gold: #E5A93C;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Didot', 'Bodoni MT', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing & Layout */
+  --site-max-width: 1440px;
+  --nav-height: 84px;
+  --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-espresso);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+img, picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   BRAND REVEAL ENTRANCE ANIMATION
+   5-Stage cinematic opening identity sequence for ESTATÉ
+   ========================================================================== */
+
+.brand-reveal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--color-espresso); /* Stage 1: Deep Espresso #191916 */
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
+  will-change: opacity;
+}
+
+.brand-reveal-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brand-reveal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1.5rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Stage 2: ESTATÉ Wordmark Reveal (0.3s - 0.8s) */
+.brand-reveal-wordmark {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-bronze); /* Muted Bronze #B5A58D */
+  margin-right: -0.28em; /* Optical centering for wide letter-spacing */
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  animation: brandWordmarkReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  will-change: opacity, transform;
+}
+
+/* Stage 3: Bronze Line Expansion (0.6s - 1.1s) */
+.brand-reveal-line {
+  width: clamp(52px, 10vw, 84px);
+  height: 1px;
+  background-color: var(--color-bronze); /* Muted Bronze #B5A58D */
+  margin: clamp(1rem, 2.2vw, 1.4rem) auto;
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  animation: brandLineReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+  will-change: transform, opacity;
+}
+
+/* Stage 4: Tagline Reveal (0.9s - 1.4s) */
+.brand-reveal-tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(0.62rem, 1.1vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-stone); /* Soft Stone #DDD7CC */
+  margin-right: -0.24em; /* Optical centering for wide letter-spacing */
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: brandTaglineReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes brandWordmarkReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes brandLineReveal {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes brandTaglineReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   NAVIGATION BAR — Floating Luxury Header
+   ========================================================================== */
+
+.estate-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 1000;
+  transition: background-color 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  display: flex;
+  align-items: center;
+}
+
+/* Header scrolled state: subtle luxury glass */
+.estate-header.scrolled {
+  background-color: rgba(25, 25, 22, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(221, 215, 204, 0.12);
+  --nav-height: 72px;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand Wordmark */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  z-index: 101;
+}
+
+.logo-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--color-ivory);
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.brand-logo:hover .logo-text {
+  color: var(--color-bronze);
+}
+
+/* Desktop Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.nav-link {
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background-color: var(--color-bronze);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-ivory);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Right Nav CTA */
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.nav-btn-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border: 1px solid rgba(243, 240, 232, 0.35);
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-ivory);
+  background: rgba(25, 25, 22, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: var(--transition-smooth);
+}
+
+.nav-btn-explore:hover {
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  border-color: var(--color-ivory);
+  transform: translateY(-1px);
+}
+
+/* Mobile Horizontal Decorative Divider */
+.nav-mobile-divider {
+  display: none;
+}
+
+/* Mobile Menu Toggle (Minimal Hamburger) */
+.mobile-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 102;
+  cursor: pointer;
+}
+
+.menu-line {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background-color: var(--color-ivory);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .menu-line:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .menu-line:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* Mobile Drawer Overlay */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: rgba(25, 25, 22, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer-content {
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(221, 215, 204, 0.15);
+}
+
+.drawer-close {
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--color-stone);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin: auto 0;
+}
+
+.mobile-nav-link {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  color: var(--color-stone);
+  display: block;
+}
+
+.mobile-nav-link.active,
+.mobile-nav-link:hover {
+  color: var(--color-ivory);
+}
+
+.mobile-drawer-footer {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(221, 215, 204, 0.15);
+}
+
+.btn-primary-mobile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   HERO SECTION — Full-Bleed Cinematic Showcase
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  /* Desktop minimum 100vh, mobile fallback */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--color-espresso);
+  z-index: 1;
+}
+
+/* Background Media Container */
+.hero-media-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.hero-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-media-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Desktop positioning: frames the sunset sea on left & stunning villa on right */
+  object-position: 70% center;
+  display: block;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Subtle Localized Scrim / Vignette
+   Preserves natural travertine warmth, sunset sky, and pool clarity.
+   Darker tone only behind text on left, feathering out to complete transparency. */
+.hero-scrim-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: 
+    /* Subtle horizontal gradient supporting left-aligned typography */
+    linear-gradient(
+      to right,
+      rgba(25, 25, 22, 0.65) 0%,
+      rgba(25, 25, 22, 0.50) 25%,
+      rgba(25, 25, 22, 0.25) 50%,
+      rgba(25, 25, 22, 0.05) 70%,
+      rgba(25, 25, 22, 0.0) 85%
+    ),
+    /* Soft top vignette ensuring navbar legibility */
+    linear-gradient(
+      to bottom,
+      rgba(25, 25, 22, 0.50) 0%,
+      rgba(25, 25, 22, 0.15) 15%,
+      rgba(25, 25, 22, 0.0) 30%
+    );
+}
+
+/* Progressive Hero Exit Scrim (Graceful Dimming / Closing) */
+.hero-exit-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-espresso);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: opacity;
+}
+
+/* Hero Content Grid & Alignment */
+.hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+  padding: clamp(6.5rem, 12vh, 8.5rem) clamp(1.5rem, 5vw, 4.5rem) 4rem;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 620px; /* Constrains text to left side to preserve villa visibility */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+/* Eyebrow */
+.hero-eyebrow-wrap {
+  margin-bottom: 1.5rem;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+  position: relative;
+  padding-left: 2rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.35rem;
+  height: 1px;
+  background-color: var(--color-bronze);
+  transform: translateY(-50%);
+}
+
+/* Main Headline */
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.6vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--color-ivory);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+}
+
+.title-row {
+  display: block;
+}
+
+.title-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Supporting Description */
+.hero-description {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--color-stone);
+  max-width: 500px;
+  margin-bottom: 2rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Google Rating — Directly over hero background (NO card, NO container, one line) */
+.google-reviews-direct {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 10px;
+  margin-bottom: 2.25rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Google Multicolour Wordmark */
+.google-brand {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5px;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.g-blue   { color: #4285F4; }
+.g-red    { color: #EA4335; }
+.g-yellow { color: #FBBC05; }
+.g-green  { color: #34A853; }
+
+.rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.score-number {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ivory);
+  flex-shrink: 0;
+  line-height: 1;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.stars-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  flex-shrink: 0;
+}
+
+.star-icon {
+  width: 14px;
+  height: 14px;
+  fill: var(--star-gold);
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+.reviews-count {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--color-stone);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Hero CTA Button */
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+}
+
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  padding: 14px 28px;
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--color-ivory);
+}
+
+.cta-arrow {
+  display: inline-block;
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-cta-btn:hover {
+  background: var(--color-white);
+  color: var(--color-espresso);
+  border-color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero-cta-btn:hover .cta-arrow {
+  transform: translateX(6px);
+}
+
+/* Scroll Cue */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  right: clamp(1.5rem, 5vw, 4.5rem);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.hero-scroll-cue:hover {
+  opacity: 1;
+}
+
+.scroll-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--color-stone);
+  font-weight: 500;
+}
+
+.scroll-bar {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--color-stone) 0%, rgba(221, 215, 204, 0) 100%);
+  animation: pulseScroll 2.2s infinite ease-in-out;
+}
+
+@keyframes pulseScroll {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.1% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ==========================================================================
+   STATISTICS SECTION — The Estaté Difference & Achievement Counters
+   Clean Architectural Dark Espresso Monograph Style
+   ========================================================================== */
+
+.stats-section {
+  position: relative;
+  z-index: 10;
+  background-color: var(--color-espresso); /* Exact #191916 continuous with About & Portfolio */
+  color: var(--color-ivory); /* #F3F0E8 */
+  padding: clamp(3.5rem, 5vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+  border-top: 1px solid rgba(221, 215, 204, 0.15); /* Clean subtle architectural boundary */
+  border-bottom: none; /* Continuous dark surface seamlessly leading into About section */
+  box-shadow: none; /* Strict elimination of unwanted dark shadows & grey gradients */
+  overflow: hidden;
+}
+
+.stats-container {
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+}
+
+/* Header */
+.stats-header {
+  max-width: 760px;
+  margin-bottom: clamp(2.25rem, 3.5vw, 3.25rem);
+  transform: translate3d(0, 24px, 0);
+  opacity: 0.85;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.stats-section.stats-visible .stats-header {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.stats-eyebrow-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.stats-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 0.95vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-bronze); /* #B5A58D */
+  position: relative;
+  padding-left: 2rem;
+}
+
+.stats-eyebrow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.35rem;
+  height: 1px;
+  background-color: var(--color-bronze);
+  transform: translateY(-50%);
+}
+
+.stats-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  font-weight: 400;
+  color: var(--color-ivory); /* #F3F0E8 */
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.stats-description {
+  font-family: var(--font-sans);
+  color: rgba(243, 240, 232, 0.72); /* Soft warm ivory with subtle reduced opacity */
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  line-height: 1.68;
+  font-weight: 300;
+  max-width: 580px;
+}
+
+/* Statistics Grid — One Single Horizontal Row with Thin Horizontal Dividers */
+.stats-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: clamp(2.5rem, 4.5vw, 3.5rem) 0;
+  border-top: 1px solid rgba(181, 165, 141, 0.25); /* Subtle bronze with low opacity */
+  border-bottom: 1px solid rgba(181, 165, 141, 0.25); /* Subtle bronze with low opacity */
+  transform: translate3d(0, 28px, 0);
+  opacity: 0.85;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.stats-section.stats-visible .stats-grid {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.stat-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centred within column */
+  justify-content: center;
+  text-align: center;
+  padding: 0 clamp(1rem, 2.5vw, 3rem);
+}
+
+.stat-number-wrapper {
+  margin-bottom: 0.75rem;
+  line-height: 1;
+}
+
+/* Refined Contemporary Luxury Numerals: Medium weight, tabular, confident & clean */
+.stat-number {
+  font-family: var(--font-sans); /* Plus Jakarta Sans */
+  font-size: clamp(2.5rem, 4.2vw, 4.4rem);
+  font-weight: 500; /* Medium font weight — non-decorative, balanced, prominent */
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-ivory); /* #F3F0E8 */
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-feature-settings: 'tnum' 1, 'lnum' 1;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  display: inline-block;
+}
+
+.stat-label {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 0.85vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--color-bronze); /* #B5A58D */
+  line-height: 1.4;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Architectural Thin Vertical Dividers */
+.stat-divider {
+  width: 1px;
+  height: clamp(54px, 7vw, 86px);
+  background-color: var(--color-bronze); /* Subtle bronze */
+  opacity: 0.3; /* Low opacity */
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ABOUT US SECTION — Section 02 (The Estaté Story)
+   Asymmetric Architectural Monograph Composition
+   ========================================================================== */
+
+.about-editorial-section {
+  position: relative;
+  z-index: 10;
+  background-color: var(--color-espresso); /* Deep Espresso #191916 */
+  color: var(--color-stone); /* Soft Stone #DDD7CC */
+  padding: clamp(3.25rem, 5vw, 4.75rem) clamp(1.5rem, 5vw, 4rem);
+  border-top: 1px solid rgba(221, 215, 204, 0.12); /* Subtle architectural divider */
+  overflow: hidden;
+}
+
+.about-container {
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2.5rem, 5.5vw, 5rem);
+  align-items: center;
+}
+
+/* Left Column: Narrative */
+.about-content-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Editorial Text Reveal Animation (Left-to-Right Word Stagger) */
+.editorial-reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(-12px, 0, 0);
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.about-editorial-section.is-revealed .editorial-reveal-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.about-eyebrow-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.7rem, 0.8vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-bronze); /* Muted Bronze #B5A58D */
+}
+
+.about-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-bronze);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-editorial-section.is-revealed .about-eyebrow::before {
+  opacity: 0.7;
+  transform: scaleX(1);
+}
+
+.about-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--color-ivory); /* Warm Ivory #F3F0E8 */
+  margin-bottom: 1.5rem;
+  max-width: 640px;
+}
+
+/* Thin Muted-Bronze Decorative Line */
+.about-accent-line {
+  width: 56px;
+  height: 1px;
+  background-color: var(--color-bronze);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.42s,
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.42s;
+  margin-bottom: 1.5rem;
+}
+
+.about-editorial-section.is-revealed .about-accent-line {
+  opacity: 0.55;
+  transform: scaleX(1);
+}
+
+.about-description {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.75;
+  letter-spacing: 0.015em;
+  color: var(--color-stone); /* Soft Stone #DDD7CC */
+  opacity: 0.88;
+  max-width: 540px;
+  margin-bottom: 2rem;
+}
+
+.about-cta-wrap {
+  display: flex;
+}
+
+.about-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 0.85vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-bronze); /* Muted Bronze #B5A58D */
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.about-cta-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-bronze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1.25s,
+              background-color 0.3s ease;
+}
+
+.about-editorial-section.is-revealed .about-cta-link::after {
+  transform: scaleX(1);
+}
+
+.about-cta-link:hover {
+  color: var(--color-ivory);
+}
+
+.about-editorial-section.is-revealed .about-cta-link:hover::after {
+  background-color: var(--color-ivory);
+  transform: scaleX(0.75);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0s,
+              background-color 0.3s ease;
+}
+
+.cta-link-arrow {
+  display: inline-block;
+  font-size: 0.95rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-editorial-section.is-revealed .about-cta-link:hover .cta-link-arrow {
+  transform: translate3d(3px, -3px, 0);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0s;
+}
+
+/* Right Column: Architectural Photography */
+.about-media-column {
+  position: relative;
+  transform: translate3d(0, 32px, 0);
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+  will-change: transform, opacity;
+}
+
+.about-editorial-section.is-revealed .about-media-column {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.about-image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin-left: auto;
+}
+
+.about-image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.about-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-editorial-section.is-revealed .about-image {
+  transform: scale(1);
+}
+
+.about-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(25, 25, 22, 0.35) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.about-image-accent-border {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(181, 165, 141, 0.22);
+  pointer-events: none;
+  z-index: -1;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-editorial-section:hover .about-image-accent-border {
+  transform: translate3d(-4px, 4px, 0);
+}
+
+/* Mobile & Tablet Responsiveness for About Section */
+@media (max-width: 900px) {
+  .about-editorial-section {
+    padding: clamp(2.75rem, 6vw, 3.75rem) clamp(1.25rem, 5vw, 2.5rem);
+  }
+
+  .about-grid {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.25rem, 5vw, 3rem);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .about-content-column {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .about-heading {
+    font-size: clamp(1.85rem, 6.5vw, 2.5rem);
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 100%;
+    margin-bottom: 1.75rem;
+  }
+
+  .about-media-column {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    transform: translate3d(0, 0, 0); /* Direct clean positioning on mobile */
+  }
+
+  .about-image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .about-image-frame {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 520px;
+    margin: 0;
+    padding: 0;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .about-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .about-image-accent-border {
+    display: none; /* Removed on mobile to ensure equal horizontal gutters and zero overflow */
+  }
+}
+
+/* ==========================================================================
+   CURATED PORTFOLIO — OVERSIZED EDITORIAL IMAGE DESIGN (OPTION C)
+   Experimental luxury architecture magazine composition
+   ========================================================================== */
+
+.portfolio-editorial {
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+  padding: clamp(3.25rem, 5vw, 4.75rem) 0 clamp(3.5rem, 5vw, 5rem);
+}
+
+/* 1. Horizontal Half-Cut Background: Clean sharp division between Espresso & Bronze */
+.portfolio-halfcut-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.halfcut-upper {
+  height: 56%;
+  background-color: var(--color-espresso); /* #191916 */
+}
+
+.halfcut-lower {
+  height: 44%;
+  background-color: var(--color-bronze); /* #B5A58D */
+}
+
+.portfolio-editorial-container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+}
+
+/* 2. Opening Typography */
+.portfolio-editorial-header {
+  margin-bottom: clamp(2rem, 3.5vw, 2.85rem);
+  max-width: 820px;
+  transform: translate3d(0, 24px, 0);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.portfolio-editorial.is-revealed .portfolio-editorial-header {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.editorial-eyebrow-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.editorial-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 0.95vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-stone); /* Soft Stone #DDD7CC */
+  position: relative;
+}
+
+.editorial-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 5.2vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--color-bronze); /* Muted Bronze #B5A58D */
+  margin-bottom: 1.25rem;
+}
+
+.headline-row {
+  display: block;
+}
+
+.editorial-subtext {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--color-stone);
+  opacity: 0.85;
+  max-width: 520px;
+}
+
+/* 3. Signature Showcase Composition */
+.signature-showcase {
+  --editorial-inset: 0px; /* Zero horizontal inset — exact alignment with image left edge */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+}
+
+.signature-media-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.signature-image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 680px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(0, 36px, 0);
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  will-change: transform, opacity;
+}
+
+.portfolio-editorial.is-revealed .signature-image-frame {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.signature-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+  will-change: transform;
+}
+
+.portfolio-editorial.is-revealed .signature-image {
+  transform: scale(1);
+}
+
+.signature-image-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(25, 25, 22, 0.2) 0%, rgba(25, 25, 22, 0) 35%, rgba(25, 25, 22, 0.5) 100%);
+  pointer-events: none;
+}
+
+/* Overlapping Editorial Typography across the Image — One Cohesive Unit aligned to image left edge */
+.signature-headline-block {
+  position: absolute;
+  bottom: clamp(-1.6rem, -2.8vw, -2.5rem);
+  left: 0; /* Zero inset relative to image container */
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  transform: translate3d(0, 24px, 0);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+  will-change: transform, opacity;
+}
+
+.portfolio-editorial.is-revealed .signature-headline-block {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.headline-line {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 6.8vw, 5.8rem);
+  font-weight: 500;
+  line-height: 0.84; /* Tight deliberate editorial line-height */
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  text-align: left;
+  text-indent: 0;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* Line 1: EXCEPTIONAL — Muted Bronze #B5A58D */
+.headline-line-top {
+  color: var(--color-bronze); /* #B5A58D */
+  text-shadow: 0 4px 20px rgba(25, 25, 22, 0.7);
+  margin-bottom: 0.06em; /* Tight intentional vertical gap */
+}
+
+/* Line 2: BY DESIGN. — Deep Espresso #191916 */
+.headline-line-bottom {
+  color: var(--color-espresso); /* #191916 */
+  text-shadow: 0 1px 2px rgba(181, 165, 141, 0.25);
+}
+
+/* 4. Unconventional Property Information Panel (On Bronze ground) */
+.signature-info-panel {
+  display: flex;
+  flex-direction: column;
+  max-width: 680px;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  margin-left: 0;
+  padding-left: 0; /* Zero horizontal inset: aligned to image left edge */
+  padding-right: clamp(1rem, 2vw, 2rem);
+  transform: translate3d(0, 24px, 0);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s, opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s;
+  will-change: transform, opacity;
+}
+
+.portfolio-editorial.is-revealed .signature-info-panel {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.info-meta-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  margin-left: 0;
+  padding: 0;
+  text-indent: 0;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 0.9vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--color-espresso); /* #191916 on bronze ground */
+  opacity: 0.78;
+}
+
+.info-divider {
+  opacity: 0.5;
+}
+
+.info-property-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.4vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-espresso); /* Deep Espresso on Bronze */
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+  margin-left: 0;
+  padding: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+.info-property-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-espresso);
+  opacity: 0.82;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  margin-left: 0;
+  padding: 0;
+  text-indent: 0;
+  text-align: left;
+  max-width: 480px;
+}
+
+.info-discovery-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 0.85vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-espresso);
+  position: relative;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  padding-bottom: 4px;
+  text-indent: 0;
+  text-align: left;
+  width: fit-content;
+  transition: opacity 0.3s ease;
+}
+
+.info-discovery-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-espresso);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left;
+}
+
+.info-discovery-link:hover {
+  opacity: 0.75;
+}
+
+.info-discovery-link:hover::after {
+  transform: scaleX(0.7);
+}
+
+.link-arrow {
+  display: inline-block;
+  font-size: 0.95rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.info-discovery-link:hover .link-arrow {
+  transform: translate3d(3px, -3px, 0);
+}
+
+/* Responsive Editorial Media Queries (Mobile First) */
+@media (max-width: 768px) {
+  .signature-showcase {
+    --editorial-inset: 0px; /* Zero horizontal inset on Mobile */
+  }
+
+  .signature-image-frame {
+    aspect-ratio: 3 / 4; /* Strong vertical editorial presence on mobile */
+    max-height: 520px;
+  }
+
+  .halfcut-upper {
+    height: 52%;
+  }
+
+  .halfcut-lower {
+    height: 48%;
+  }
+
+  .editorial-headline {
+    font-size: clamp(2rem, 7.8vw, 2.75rem);
+    line-height: 1.12;
+  }
+
+  .signature-headline-block {
+    bottom: -1.35rem;
+    left: 0;
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .headline-line {
+    font-size: clamp(2.15rem, 8.8vw, 3.4rem);
+    line-height: 0.84;
+  }
+
+  .headline-line-top {
+    margin-bottom: 0.05em;
+  }
+
+  .signature-info-panel {
+    margin-top: 2.5rem;
+    margin-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .signature-image-frame {
+    aspect-ratio: 4 / 5;
+    max-height: 460px;
+  }
+
+  .signature-headline-block {
+    bottom: -1.2rem;
+    left: 0;
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .headline-line {
+    font-size: 2.15rem;
+    line-height: 0.84;
+  }
+
+  .headline-line-top {
+    margin-bottom: 0.05em;
+  }
+
+  .signature-info-panel {
+    margin-top: 2.15rem;
+    margin-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .signature-image-frame {
+    aspect-ratio: 4 / 5;
+    max-height: 420px;
+  }
+
+  .signature-headline-block {
+    bottom: -1.1rem;
+    left: 0;
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .headline-line {
+    font-size: 1.95rem;
+    line-height: 0.84;
+    letter-spacing: 0.02em;
+  }
+
+  .headline-line-top {
+    margin-bottom: 0.04em;
+  }
+
+  .signature-info-panel {
+    margin-top: 2rem;
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .info-property-name {
+    font-size: 1.55rem;
+  }
+}
+
+/* ==========================================================================
+   GOOGLE REVIEWS / TESTIMONIALS SECTION — Maison Élégance
+   Luxury Dark Charcoal (#191917) & Champagne Beige (#B2A18A) Editorial Palette
+   Visually unified with "THE ESTATÉ COLLECTION" Section
+   ========================================================================== */
+
+.google-reviews-section {
+  position: relative;
+  z-index: 10;
+  background-color: #191917; /* Background: #191917 — warm charcoal / black */
+  color: #AAA69F; /* Body testimonial text: #AAA69F — warm grey */
+  padding: clamp(4rem, 6.5vw, 6.5rem) clamp(1.5rem, 5vw, 4rem);
+  overflow: hidden;
+  box-shadow: none;
+  border-top: 1px solid rgba(178, 161, 138, 0.2);
+  border-bottom: 1px solid rgba(178, 161, 138, 0.2);
+}
+
+.reviews-container {
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+}
+
+/* Header */
+.reviews-header {
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+  transform: translate3d(0, 20px, 0);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.google-reviews-section.is-revealed .reviews-header {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.reviews-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+/* Google Branding Bar with Authentic Multicoloured Letters */
+.google-branding-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.google-wordmark {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.google-letter-g-blue   { color: #4285F4; }
+.google-letter-o-red    { color: #EA4335; }
+.google-letter-o-yellow { color: #FBBC05; }
+.google-letter-g-blue2  { color: #4285F4; }
+.google-letter-l-green  { color: #34A853; }
+.google-letter-e-red    { color: #EA4335; }
+
+.google-rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  letter-spacing: 0.05em;
+  font-size: 1.05rem;
+}
+
+.gold-star {
+  color: #C1A77D; /* Gold stars and decorative accents: #C1A77D */
+}
+
+.google-rating-score {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #AAA69F; /* Body testimonial text: #AAA69F — warm grey */
+}
+
+/* Desktop Navigation Controls */
+.reviews-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reviews-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(193, 167, 125, 0.35);
+  background: transparent;
+  color: #B2A18A; /* Headings and reviewer names: #B2A18A — muted champagne beige */
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.2s ease, background-color 0.3s ease;
+}
+
+.reviews-nav-btn:hover {
+  border-color: #C1A77D;
+  color: #C1A77D;
+  background-color: rgba(193, 167, 125, 0.1);
+  transform: translateY(-1px);
+}
+
+.reviews-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.reviews-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #B2A18A; /* Headings and reviewer names: #B2A18A — muted champagne beige */
+  margin-bottom: 1.25rem;
+  max-width: 720px;
+}
+
+.reviews-accent-line {
+  width: 56px;
+  height: 1px;
+  background-color: #C1A77D; /* Gold stars and decorative accents: #C1A77D */
+  opacity: 0.75;
+}
+
+/* Reviews Track & Transparent Cards (Existing 3-Column Testimonial Layout) */
+.reviews-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: clamp(1.75rem, 3vw, 2.75rem);
+  padding-bottom: 0.5rem;
+  scrollbar-width: none; /* Clean luxury feel */
+}
+
+.reviews-track::-webkit-scrollbar {
+  display: none;
+}
+
+.review-card {
+  flex: 0 0 calc((100% - 2 * 2.75rem) / 3);
+  min-width: 290px;
+  scroll-snap-align: start;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translate3d(0, 24px, 0);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--card-index, 0) * 0.12s + 0.15s),
+              opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--card-index, 0) * 0.12s + 0.15s);
+  will-change: transform, opacity;
+}
+
+.google-reviews-section.is-revealed .review-card {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 1.1rem;
+}
+
+.review-stars {
+  display: flex;
+  gap: 3px;
+  font-size: 0.95rem;
+  color: #C1A77D; /* Gold stars and decorative accents: #C1A77D */
+}
+
+.review-text {
+  font-family: var(--font-sans);
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: #AAA69F; /* Body testimonial text: #AAA69F — warm grey */
+  margin-bottom: 1.75rem;
+  flex-grow: 1;
+}
+
+.review-author-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.review-author-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #B2A18A; /* Headings and reviewer names: #B2A18A — muted champagne beige */
+}
+
+/* Mobile & Tablet Carousel Optimization */
+@media (max-width: 900px) {
+  .google-reviews-section {
+    padding: clamp(3rem, 6vw, 4.25rem) 0;
+  }
+
+  .reviews-header {
+    padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+    margin-bottom: 2rem;
+  }
+
+  .reviews-track {
+    gap: 1.25rem;
+    padding: 0 clamp(1.25rem, 5vw, 2.5rem) 1rem;
+  }
+
+  .review-card {
+    flex: 0 0 84%; /* Tasteful partial preview of next card */
+    min-width: unset;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 0 0.5rem 0 0;
+  }
+
+  .review-text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   MAISON ÉLÉGANCE — LUXURY SALON FOOTER
+   Design Tokens:
+     - Background: Near-black #1C1C1C
+     - Champagne-gold Accent: #C6A77B
+     - Soft Ivory Text: #F5F0E8
+     - Serif: Cormorant Garamond / Didot
+     - Sans-serif: Plus Jakarta Sans
+   ========================================================================== */
+
+.maison-footer {
+  background-color: #1C1C1C;
+  color: #F5F0E8;
+  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 4rem) 2.5rem;
+  border-top: 1px solid rgba(198, 167, 123, 0.25);
+  position: relative;
+  z-index: 10;
+}
+
+.maison-footer-container {
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+}
+
+/* 4-Column Desktop Grid */
+.maison-footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1.25fr 1.15fr;
+  gap: clamp(2rem, 3.5vw, 4rem);
+  align-items: start;
+}
+
+/* Column 1: Brand */
+.maison-col-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.maison-brand-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  margin-bottom: 1.15rem;
+}
+
+.brand-title-maison {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1.8vw, 1.7rem);
+  font-weight: 300;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #F5F0E8;
+  line-height: 1.1;
+}
+
+.brand-title-elegance {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1.8vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #C6A77B;
+  line-height: 1.1;
+  margin-top: -2px;
+}
+
+.maison-brand-statement {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(245, 240, 232, 0.72);
+  max-width: 360px;
+  margin-bottom: 1.75rem;
+}
+
+/* Social Media Icons */
+.maison-social-list {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.maison-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(198, 167, 123, 0.3);
+  color: #F5F0E8;
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.maison-social-btn:hover {
+  border-color: #C6A77B;
+  color: #C6A77B;
+  background: rgba(198, 167, 123, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Column Headings */
+.maison-col-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F5F0E8;
+  margin-bottom: 1.35rem;
+  position: relative;
+  padding-bottom: 0.65rem;
+}
+
+.maison-col-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 1px;
+  background-color: #C6A77B;
+}
+
+/* Column 2: Quick Links */
+.maison-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.maison-nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: rgba(245, 240, 232, 0.7);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+
+.maison-nav-link:hover {
+  color: #C6A77B;
+  transform: translateX(4px);
+}
+
+.maison-nav-link-cta {
+  color: #C6A77B;
+  font-weight: 500;
+  gap: 0.35rem;
+}
+
+.maison-nav-link-cta:hover {
+  color: #F5F0E8;
+}
+
+.maison-link-arrow {
+  display: inline-block;
+  font-size: 0.95rem;
+  transition: transform 0.25s ease;
+}
+
+.maison-nav-link-cta:hover .maison-link-arrow {
+  transform: translateX(3px);
+}
+
+/* Column 3: Contact Information */
+.maison-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.maison-contact-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.maison-contact-label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #C6A77B;
+  margin-bottom: 0.25rem;
+}
+
+.maison-contact-val {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #F5F0E8;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  overflow-wrap: anywhere;
+}
+
+.maison-contact-val:hover {
+  color: #C6A77B;
+}
+
+.maison-val-whatsapp {
+  color: #F5F0E8;
+}
+
+.maison-val-whatsapp:hover {
+  color: #25D366;
+}
+
+.maison-address-text {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(245, 240, 232, 0.85);
+  margin-bottom: 0.35rem;
+}
+
+.maison-directions-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #C6A77B;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  margin-top: 0.15rem;
+}
+
+.maison-directions-link:hover {
+  color: #F5F0E8;
+}
+
+.maison-directions-link svg {
+  transition: transform 0.25s ease;
+}
+
+.maison-directions-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Column 4: Opening Hours */
+.maison-hours-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(198, 167, 123, 0.2);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.maison-hours-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.maison-hours-day {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C6A77B;
+}
+
+.maison-hours-time {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #F5F0E8;
+}
+
+.maison-hours-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: rgba(245, 240, 232, 0.8);
+}
+
+.maison-badge-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #C6A77B;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(198, 167, 123, 0.6);
+}
+
+/* Footer Bottom Bar */
+.maison-footer-bottom {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(198, 167, 123, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.maison-copyright {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: rgba(245, 240, 232, 0.6);
+}
+
+.maison-legal-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.maison-legal-link {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(245, 240, 232, 0.6);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.maison-legal-link:hover {
+  color: #C6A77B;
+}
+
+.maison-legal-separator {
+  color: rgba(198, 167, 123, 0.35);
+  font-size: 0.75rem;
+}
+
+/* Tablet & Mobile Media Queries for Maison Footer */
+@media (max-width: 1024px) {
+  .maison-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .maison-footer {
+    padding: 3.5rem 1.25rem 2rem;
+  }
+
+  .maison-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .maison-brand-statement {
+    max-width: 100%;
+  }
+
+  .maison-social-btn {
+    width: 44px;
+    height: 44px; /* Ensure 44px minimum tap target on mobile */
+  }
+
+  .maison-nav-link {
+    min-height: 44px; /* Touch target accessibility on mobile */
+    font-size: 0.92rem;
+  }
+
+  .maison-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .maison-legal-links {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .maison-legal-link {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE QUALITY CONTROL & MEDIA QUERIES
+   Target widths: 1440px, 1024px, 768px, 390px, 360px
+   ========================================================================== */
+
+/* Utility Visibility Helpers */
+.desktop-only {
+  display: flex;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* 1024px Laptop */
+@media (max-width: 1024px) {
+  :root {
+    --nav-height: 76px;
+  }
+
+  .hero-content {
+    max-width: 540px;
+  }
+
+  .hero-media-image {
+    object-position: 72% center;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  }
+
+  .nav-links {
+    gap: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE QUALITY CONTROL & MEDIA QUERIES
+   Target widths: 1440px, 1024px, 768px, 430px, 390px, 360px
+   ========================================================================== */
+
+/* Utility Visibility Helpers */
+.desktop-only {
+  display: flex;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* 1024px Laptop */
+@media (max-width: 1024px) {
+  :root {
+    --nav-height: 76px;
+  }
+
+  .hero-content {
+    max-width: 540px;
+  }
+
+  .hero-media-image {
+    object-position: 72% center;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  }
+
+  .nav-links {
+    gap: 1.5rem;
+  }
+}
+
+/* 768px Tablet & Mobile Breakpoint (Switches to Mobile Image) */
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: flex !important;
+  }
+
+  /* --- Navbar Mobile Refinement --- */
+  .estate-header {
+    padding: 0 clamp(1.25rem, 4vw, 1.75rem);
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  .nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .brand-logo {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .logo-text {
+    font-size: 1.35rem;
+    letter-spacing: 0.24em;
+  }
+
+  /* Architectural Horizontal Decorative Divider */
+  .nav-mobile-divider {
+    display: flex !important;
+    align-items: center;
+    flex: 1;
+    margin: 0 clamp(12px, 3vw, 24px);
+    height: 14px;
+    position: relative;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-bronze);
+    opacity: 0.7;
+  }
+
+  /* Small decorative interruption at center: subtle half-cut architectural effect */
+  .divider-cut {
+    width: 8px;
+    height: 8px;
+    margin: 0 6px;
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .divider-cut::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-top: 1px solid var(--color-bronze);
+    border-right: 1px solid var(--color-bronze);
+    transform: translate(-50%, -50%) rotate(45deg);
+    opacity: 0.9;
+  }
+
+  .mobile-menu-toggle {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* --- Hero Section & Background Image --- */
+  .hero-section {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  /* Mobile image positioning: captures the vertical villa framing and infinity pool reflection */
+  .hero-media-image {
+    object-position: 68% center;
+  }
+
+  /* Controlled Localized Scrim:
+     Protects left-side text contrast while keeping right-side villa and sunset 100% luminous */
+  .hero-scrim-overlay {
+    background: 
+      /* Localized left-to-right gradient behind content */
+      linear-gradient(
+        to right,
+        rgba(25, 25, 22, 0.84) 0%,
+        rgba(25, 25, 22, 0.65) 38%,
+        rgba(25, 25, 22, 0.22) 68%,
+        rgba(25, 25, 22, 0.0) 90%
+      ),
+      /* Top vignette for navbar protection */
+      linear-gradient(
+        to bottom,
+        rgba(25, 25, 22, 0.68) 0%,
+        rgba(25, 25, 22, 0.20) 14%,
+        rgba(25, 25, 22, 0.0) 25%
+      ),
+      /* Bottom vignette anchoring the pool reflection */
+      linear-gradient(
+        to top,
+        rgba(25, 25, 22, 0.50) 0%,
+        rgba(25, 25, 22, 0.0) 20%
+      );
+  }
+
+  /* --- Cohesive Mobile Content Group With Bottom-Anchored CTA --- */
+  .hero-container {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--nav-height) + clamp(1.2rem, 3.5vh, 2.2rem));
+    padding-bottom: max(clamp(48px, 6vh, 64px), calc(48px + env(safe-area-inset-bottom, 0px)));
+    padding-left: clamp(1.25rem, 4vw, 2rem);
+    padding-right: clamp(1.25rem, 4vw, 2rem);
+    box-sizing: border-box;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: min(520px, 100%);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* 1. Eyebrow */
+  .hero-eyebrow-wrap {
+    margin-bottom: 0.65rem;
+  }
+
+  .hero-eyebrow {
+    color: var(--color-ivory); /* Crisp high contrast against sky */
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    padding-left: 1.4rem;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  .hero-eyebrow::before {
+    width: 0.9rem;
+    height: 1.5px;
+    background-color: var(--color-bronze);
+  }
+
+  /* 2. Main Headline (Editorial serif, balanced, no orphan words) */
+  .hero-title {
+    font-size: clamp(1.68rem, 5.8vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: 0.015em;
+    margin-bottom: 0.85rem;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+    text-wrap: balance;
+  }
+
+  .title-row {
+    display: block;
+  }
+
+  .title-phrase {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  /* 3. Supporting Description */
+  .hero-description {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--color-stone);
+    max-width: 420px;
+    margin-bottom: 0.95rem;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  /* 4. Google Rating Indicator — EXACTLY ONE SINGLE HORIZONTAL LINE */
+  .google-reviews-direct {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    gap: 8px;
+    margin-bottom: 0;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    max-width: 100%;
+  }
+
+  .google-brand {
+    font-size: 0.86rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5px;
+    flex-shrink: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .score-number {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-ivory);
+    flex-shrink: 0;
+    line-height: 1;
+    margin-left: 1px;
+  }
+
+  .stars-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .star-icon {
+    width: 12.5px;
+    height: 12.5px;
+    fill: var(--star-gold);
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .reviews-count {
+    font-size: 0.80rem;
+    color: var(--color-stone);
+    font-weight: 400;
+    flex-shrink: 0;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* 5. CTA Button — Bottom Area of Hero with margin-top: auto */
+  .hero-cta-group {
+    display: flex;
+    width: auto;
+    margin-top: auto; /* Flexible empty space above CTA pushing it near the bottom */
+    padding-top: clamp(1.25rem, 3vh, 2rem);
+  }
+
+  .hero-cta-btn {
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    font-size: 0.76rem;
+    letter-spacing: 0.11em;
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Hide scroll cue on mobile */
+  .hero-scroll-cue {
+    display: none;
+  }
+
+
+  /* Statistics Section Mobile Refinements (All in One Row) */
+  .stats-section {
+    padding: clamp(4rem, 8vh, 5.5rem) clamp(1.25rem, 4vw, 1.75rem);
+  }
+
+  .stats-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .stats-eyebrow {
+    font-size: 0.70rem;
+    letter-spacing: 0.18em;
+    padding-left: 1.4rem;
+  }
+
+  .stats-eyebrow::before {
+    width: 0.9rem;
+  }
+
+  .stats-heading {
+    font-size: clamp(1.68rem, 5.8vw, 2.25rem);
+    line-height: 1.18;
+    margin-bottom: 0.85rem;
+  }
+
+  .stats-description {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .stats-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 1.75rem 0;
+    width: 100%;
+    gap: 0;
+  }
+
+  .stat-column {
+    flex: 1;
+    padding: 0 6px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stat-number-wrapper {
+    margin-bottom: 0.45rem;
+  }
+
+  .stat-number {
+    font-size: clamp(1.6rem, 4.6vw, 2.25rem);
+    font-weight: 500;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    max-width: 105px;
+  }
+
+  .stat-divider {
+    height: auto;
+    margin: 4px 0;
+    align-self: stretch;
+  }
+}
+
+/* 430px Large Mobile Viewport (iPhone 14/15/16 Pro Max, Plus) */
+@media (max-width: 430px) {
+  .hero-title {
+    font-size: 2.05rem;
+    line-height: 1.15;
+  }
+
+  .hero-description {
+    font-size: 0.9rem;
+    max-width: 380px;
+  }
+
+  .google-reviews-direct {
+    gap: 8px;
+  }
+
+  .google-brand {
+    font-size: 0.84rem;
+  }
+
+  .score-number {
+    font-size: 0.82rem;
+  }
+
+  .star-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .reviews-count {
+    font-size: 0.78rem;
+  }
+
+  .hero-cta-btn {
+    padding: 12px 24px;
+    font-size: 0.75rem;
+  }
+
+  .stat-column {
+    padding: 0 4px;
+  }
+
+  .stat-number {
+    font-size: 1.85rem;
+    font-weight: 500;
+  }
+
+  .stat-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* 390px Standard Mobile Viewport (iPhone 12/13/14/15/16) */
+@media (max-width: 390px) {
+  .hero-container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .hero-title {
+    font-size: 1.88rem;
+    line-height: 1.16;
+  }
+
+  .hero-description {
+    font-size: 0.88rem;
+  }
+
+  .google-reviews-direct {
+    gap: 7px;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+  }
+
+  .google-brand {
+    font-size: 0.82rem;
+  }
+
+  .score-number {
+    font-size: 0.80rem;
+  }
+
+  .star-icon {
+    width: 11.5px;
+    height: 11.5px;
+  }
+
+  .reviews-count {
+    font-size: 0.76rem;
+  }
+
+  .hero-cta-btn {
+    padding: 12px 22px;
+    font-size: 0.74rem;
+  }
+
+  .stat-column {
+    padding: 0 3px;
+  }
+
+  .stat-number {
+    font-size: 1.68rem;
+    font-weight: 500;
+  }
+
+  .stat-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.10em;
+  }
+}
+
+/* 360px Small Mobile Viewport (Compact Android Devices) */
+@media (max-width: 360px) {
+  .logo-text {
+    font-size: 1.22rem;
+    letter-spacing: 0.2em;
+  }
+
+  .nav-mobile-divider {
+    margin: 0 10px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    padding-left: 1.2rem;
+  }
+
+  .hero-eyebrow::before {
+    width: 0.8rem;
+  }
+
+  .hero-title {
+    font-size: 1.68rem;
+    line-height: 1.18;
+  }
+
+  .hero-description {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .google-reviews-direct {
+    gap: 6px;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+  }
+
+  .google-brand {
+    font-size: 0.78rem;
+  }
+
+  .score-number {
+    font-size: 0.78rem;
+  }
+
+  .star-icon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .stars-group {
+    gap: 1.5px;
+  }
+
+  .reviews-count {
+    font-size: 0.72rem;
+  }
+
+  .hero-cta-btn {
+    padding: 11px 18px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .stat-column {
+    padding: 0 2px;
+  }
+
+  .stat-number {
+    font-size: 1.52rem;
+    font-weight: 500;
+  }
+
+  .stat-label {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    max-width: 80px;
+  }
+}
+
+/* ==========================================================================
+   CINEMATIC SCROLL TRANSITION & ACCESSIBILITY
+   GPU-friendly transforms, smooth exit choreography & reduced motion support
+   ========================================================================== */
+
+/* Respect User Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .brand-reveal-overlay {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .hero-section {
+    position: relative !important;
+  }
+
+  .hero-media-image,
+  .hero-content,
+  .hero-exit-scrim,
+  .hero-scroll-cue,
+  .stats-header,
+  .stats-grid,
+  .stat-column,
+  .about-content-column,
+  .editorial-reveal-word,
+  .about-eyebrow::before,
+  .about-accent-line,
+  .about-cta-link::after,
+  .about-media-column,
+  .about-image,
+  .portfolio-editorial,
+  .portfolio-editorial-header,
+  .signature-image-frame,
+  .signature-image,
+  .signature-headline-block,
+  .headline-line,
+  .signature-info-panel,
+  .google-reviews-section,
+  .reviews-header,
+  .review-card {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .hero-exit-scrim {
+    display: none !important;
+  }
+}
+
+/* Progressive Enhancement: Native CSS Scroll-Driven Animations */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes cssHeroBgParallax {
+      0% {
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      }
+      100% {
+        transform: translate3d(0, -50px, 0) scale3d(1.055, 1.055, 1);
+      }
+    }
+
+    @keyframes cssHeroContentExit {
+      0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+      58% {
+        opacity: 0;
+      }
+      100% {
+        transform: translate3d(0, -75px, 0);
+        opacity: 0;
+      }
+    }
+
+    @keyframes cssHeroExitScrim {
+      0%, 8% {
+        opacity: 0;
+      }
+      85%, 100% {
+        opacity: 0.48;
+      }
+    }
+
+    @keyframes cssHeroCueExit {
+      0% {
+        opacity: 0.7;
+      }
+      22%, 100% {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+
